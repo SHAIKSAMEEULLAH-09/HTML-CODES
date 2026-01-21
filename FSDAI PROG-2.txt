@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form with Validation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+ body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #fff;
+      padding: 20px;
+      width: 300px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 { text-align: center;
+ }
+    input, select, button 
+{
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+    button 
+{
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+   .error { color: red; font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>Register</h2>
+  <form onsubmit="return validate()">
+    <input type="text" id="name" placeholder="Name">
+    <div id="nameErr" class="error"></div>
+    <input type="email" id="email" placeholder="Email">
+    <div id="emailErr" class="error"></div>
+    <input type="password" id="pass" placeholder="Password">
+    <div id="passErr" class="error"></div>
+    <button type="submit">Submit</button>
+  </form>
+</div>
+<script>
+function validate() {
+  let valid = true;
+  // clear errors
+  nameErr.innerHTML = "";
+  emailErr.innerHTML = "";
+  passErr.innerHTML = "";
+  // name validation
+  if (name.value === "") {
+    nameErr.innerHTML = "Name is required";
+    valid = false;
+  }
+  // email validation using regex
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (email.value === "") {
+    emailErr.innerHTML = "Email is required";
+    valid = false;
+  } else if (!email.value.match(emailPattern)) {
+    emailErr.innerHTML = "Invalid email format";
+    valid = false;
+  }
+  // password strength
+  if (pass.value.length < 6) {
+    passErr.innerHTML = "Password must be at least 6 characters";
+    valid = false;
+  }
+  if (valid) {
+    alert("Registration Successful");
+  }
+  return valid;
+}
+</script>
+</body>
+</html>

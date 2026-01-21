@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Survey Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 320px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px #bbb;
+    }
+
+    h2 {
+        text-align: center;
+        }
+    Label
+ {
+ font-weight: bold;
+ }
+    input, select, button 
+{
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover 
+{
+ background: #0056b3;
+ }
+    .msg 
+{ 
+color: green; font-size: 13px; text-align: center;
+ }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Survey Form</h2>
+  <form onsubmit="saveData(); return false;">
+
+    <label>Name</label>
+    <input type="text" id="name" required>
+
+    <label>Age</label>
+    <input type="number" id="age" required>
+
+    <label>Favorite Technology</label>
+    <select id="tech">
+      <option>HTML</option>
+      <option>CSS</option>
+      <option>JavaScript</option>
+      <option>Python</option>
+    </select>
+
+    <button type="submit">Submit Survey</button>
+  </form>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+function saveData()
+ {
+  let survey = 
+{
+    name: document.getElementById("name").value,
+    age: document.getElementById("age").value,
+    technology: document.getElementById("tech").value
+  };
+
+  // store data as JSON in localStorage
+  localStorage.setItem("surveyData", JSON.stringify(survey));
+
+  document.getElementById("msg").innerHTML = "Survey data saved locally!";
+}
+</script>
+
+</body>
+                        </html>
